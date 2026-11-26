@@ -1,0 +1,15 @@
+# Secrets and environment
+.env
+
+# Uploaded visitor photos must never be committed
+storage/uploads/*
+storage/tmp/*
+!storage/uploads/.gitkeep
+!storage/tmp/.gitkeep
+
+# Build output / OS / editor
+*.zip
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

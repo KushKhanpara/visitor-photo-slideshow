@@ -1,0 +1,16 @@
+# Apache 2.4 (XAMPP). Requires AllowOverride All (XAMPP default for htdocs).
+Options -Indexes
+
+<FilesMatch "^\.(env|git|ht)">
+    Require all denied
+</FilesMatch>
+<FilesMatch "\.(sql|md|log|ini|sh|bak)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "same-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
