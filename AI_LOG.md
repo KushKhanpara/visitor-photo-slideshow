@@ -15,7 +15,7 @@ Legend for how a problem was found: **Executed test** = a test was run and faile
 | 6 | Documentation and honest test plan. | All PHP/MySQL tests are marked "Not yet executed". |
 
 ## AI mistakes (genuine, and how each was found and fixed)
-**Mistake 1 — a new photo would play twice in a row-ish (found by an EXECUTED test).**
+**Mistake 1 — a newly uploaded photo was shown twice within a few slides (found by an EXECUTED test).**
 The first `SlideQueue` put newly uploaded photos at the front, but they also sit at the end of the chronological list, so the normal rotation showed the same photo again a few slides later. The Node test "newly uploaded photo plays next, then the rotation continues" failed (`['d','b','c','d']` instead of `['d','b','c','a']`). Fix: remember photos already played early (`playedEarly`) and skip them once in the rotation (with a fallback so a single photo can still repeat). Test now passes (12/12).
 
 **Mistake 2 — slow image loads could make the slideshow skip photos (found by CODE REVIEW, not tested).**
