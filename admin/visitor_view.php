@@ -7,8 +7,9 @@ $st = db()->prepare('SELECT id, name, code_hint, created_at, last_login_at FROM 
 $st->execute([$id]);
 $v = $st->fetch();
 if (!$v) { http_response_code(404); flash('warning', 'Visitor not found.'); redirect('admin/visitors.php'); }
-$ph = db()->prepare('SELECT p.token, p.visitor_id, p.consent_status, p.consent_at, p.status, p.created_at, ? AS name FROM photos p WHERE p.visitor_id = ? ORDER BY p.created_at DESC, p.id DESC');
-$ph->execute([$v['name'], $id]);
+$ph = db()->prepare('SELECT p.token, p.visitor_id, p.consent_status, p.consent_at, p.status, p.created_at, v.name
+                       FROM photos p JOIN visitors v ON v.id = p.visitor_id WHERE p.visitor_id = ? ORDER BY p.created_at DESC, p.id DESC');
+$ph->execute([$id]);
 render_header(['title' => 'Visitor ' . $v['name'], 'area' => 'admin', 'admin' => $admin, 'active' => 'visitors']);
 ?>
 <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="<?= e(url('admin/visitors.php')) ?>">Visitors</a></li><li class="breadcrumb-item active" aria-current="page"><?= e($v['name']) ?></li></ol></nav>

@@ -15,9 +15,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         $st = db()->prepare('SELECT id, password_hash FROM admins WHERE username = ?');
         $st->execute([$user]);
         $row = $st->fetch();
-        // Always run password_verify (dummy hash when the user is unknown) so timing does not reveal valid usernames.
-        $hash = $row['password_hash'] ?? '$2y$10$usesomesillystringforsaltuQ0pYV6b7bL1uWZc3sT5z7m0e8Qe3nW';
-        if (password_verify($pass, $hash) && $row) {
+        // Unknown user: still perform one bcrypt hash so response time does not reveal which usernames exist.
+        $valid = $row ? password_verify($pass, $row['password_hash']) : (bool)(password_hash($pass, PASSWORD_DEFAULT) && false);
+        if ($valid) {
             rate_clear('admin_login');
             session_regenerate_id(true);
             $_SESSION['admin_id'] = (int)$row['id'];
