@@ -2,7 +2,7 @@
 declare(strict_types=1);
 require __DIR__ . '/_init.php';
 $admin = require_admin();
-$id = (int)($_GET['id'] ?? 0);
+$id = query_int('id', 0);
 $st = db()->prepare('SELECT id, name, code_hint, created_at, last_login_at FROM visitors WHERE id = ?');
 $st->execute([$id]);
 $v = $st->fetch();

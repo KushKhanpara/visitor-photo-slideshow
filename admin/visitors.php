@@ -2,11 +2,11 @@
 declare(strict_types=1);
 require __DIR__ . '/_init.php';
 $admin = require_admin();
-$q = trim((string)($_GET['q'] ?? ''));
+$q = trim(query_str('q'));
 $where = $q !== '' ? 'WHERE v.name LIKE ? OR v.code_hint = ?' : '';
 $args = $q !== '' ? ['%' . addcslashes($q, '%_\\') . '%', strtoupper($q)] : [];
 $cnt = db()->prepare("SELECT COUNT(*) FROM visitors v $where"); $cnt->execute($args);
-$pg = paginate((int)$cnt->fetchColumn(), 25, (int)($_GET['page'] ?? 1));
+$pg = paginate((int)$cnt->fetchColumn(), 25, query_int('page'));
 $st = db()->prepare("SELECT v.id, v.name, v.code_hint, v.created_at, v.last_login_at, COUNT(p.id) AS photos,
                             SUM(p.consent_status='granted' AND p.status='active') AS live
                        FROM visitors v LEFT JOIN photos p ON p.visitor_id = v.id $where

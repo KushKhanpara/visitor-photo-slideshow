@@ -146,6 +146,19 @@ function rate_clear(string $bucket): void
     db()->prepare('DELETE FROM rate_limits WHERE bucket = ? AND ip = ?')->execute([$bucket, client_ip()]);
 }
 
+/** Safe string read from $_GET (arrays like ?q[]=x become '' instead of causing TypeErrors/warnings). */
+function query_str(string $key): string
+{
+    $v = $_GET[$key] ?? '';
+    return is_string($v) ? $v : '';
+}
+
+function query_int(string $key, int $default = 1): int
+{
+    $v = filter_var($_GET[$key] ?? null, FILTER_VALIDATE_INT);
+    return $v === false || $v === null ? $default : $v;
+}
+
 function paginate(int $total, int $perPage, int $page): array
 {
     $pages = max(1, (int)ceil($total / $perPage));

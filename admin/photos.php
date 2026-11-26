@@ -4,10 +4,10 @@ require __DIR__ . '/_init.php';
 $admin = require_admin();
 $filters = ['all' => ['All', '1=1'], 'live' => ['On screen', "p.consent_status='granted' AND p.status='active'"],
             'withdrawn' => ['Consent withdrawn', "p.consent_status='withdrawn' AND p.status='active'"], 'removal' => ['Removal requested', "p.status='removal_requested'"]];
-$f = isset($filters[$_GET['filter'] ?? '']) ? (string)$_GET['filter'] : 'all';   // whitelist: the SQL fragment is never user-supplied
+$f = isset($filters[query_str('filter')]) ? query_str('filter') : 'all';   // whitelist: the SQL fragment is never user-supplied
 $cond = $filters[$f][1];
 $total = (int)db()->query("SELECT COUNT(*) FROM photos p WHERE $cond")->fetchColumn();
-$pg = paginate($total, 24, (int)($_GET['page'] ?? 1));
+$pg = paginate($total, 24, query_int('page'));
 $rows = db()->query("SELECT p.token, p.visitor_id, p.consent_status, p.consent_at, p.status, p.created_at, v.name
                        FROM photos p JOIN visitors v ON v.id = p.visitor_id WHERE $cond
                    ORDER BY p.created_at DESC, p.id DESC LIMIT {$pg['per']} OFFSET {$pg['offset']}")->fetchAll();
