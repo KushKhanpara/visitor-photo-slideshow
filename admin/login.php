@@ -16,7 +16,12 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         $st->execute([$user]);
         $row = $st->fetch();
         // Unknown user: still perform one bcrypt hash so response time does not reveal which usernames exist.
-        $valid = $row ? password_verify($pass, $row['password_hash']) : (bool)(password_hash($pass, PASSWORD_DEFAULT) && false);
+        $valid = false;
+        if ($row) {
+            $valid = password_verify($pass, $row['password_hash']);
+        } else {
+            password_hash($pass, PASSWORD_DEFAULT);
+        }
         if ($valid) {
             rate_clear('admin_login');
             session_regenerate_id(true);
