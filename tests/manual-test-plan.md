@@ -10,7 +10,7 @@
 | A2 | JavaScript syntax | `node --check assets/js/*.js` | **Executed** | All 5 files parse without errors |
 | A3 | PHP bracket/quote balance (heuristic only; not `php -l`) | `node tests/automated/check_php_balance.js` | **Executed** | 33 PHP files scanned, 0 problems. Negative control (file with a missing `}`) was correctly flagged |
 | A4 | **PHP syntax of every file** | `Get-ChildItem -Recurse -Filter *.php \| % { C:\xampp\php\php.exe -l $_.FullName }` | **Not yet executed** | — |
-| A5 | PHP helper unit tests (41 assertions: codes, names, tokens, filenames, MIME) | `C:\xampp\php\php.exe tests\automated\run_tests.php` | **Not yet executed** | — |
+| A5 | PHP helper unit tests (36 assertions: codes, names, tokens, filenames, MIME) | `C:\xampp\php\php.exe tests\automated\run_tests.php` | **Not yet executed** | — |
 | A6 | End-to-end HTTP smoke test (registration, CSRF, consent, validation, duplicates, withdrawal, privacy between visitors, removal, 5 parallel uploads, returning visitor, admin protection, protected files) | `C:\xampp\php\php.exe tests\automated\smoke_test.php http://localhost/visitor-photo-slideshow` | **Not yet executed** | — |
 | A7 | Import `database/schema.sql` into MySQL/MariaDB without errors | phpMyAdmin → Import | **Not yet executed** | — |
 
