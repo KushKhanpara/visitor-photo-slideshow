@@ -12,7 +12,7 @@
   var API = stage.dataset.api, IMG = stage.dataset.img, POLL = parseInt(stage.dataset.poll, 10) || 3000;
 
   var q = new SlideQueue();
-  var duration = 8, timer = null, front = 0, pending = null, names = {};
+  var duration = 8, timer = null, front = 0, pending = null, loading = false, names = {};
 
   function showEmpty(on) {
     emptyEl.hidden = !on;
@@ -37,10 +37,11 @@
   }
 
   function show(token) {
-    pending = token;
+    pending = token; loading = true;
     var probe = new Image();
     probe.onload = function () {
       if (pending !== token) return;            // superseded by a newer request
+      loading = false;
       var back = layers[1 - front], old = layers[front];
       back.src = probe.src;
       back.classList.add('show'); old.classList.remove('show');
@@ -52,6 +53,7 @@
     };
     probe.onerror = function () {
       if (pending !== token) return;
+      loading = false;
       q.markFailed(token);
       timer = setTimeout(advance, 400);               // skip broken image quickly
     };
@@ -63,8 +65,8 @@
     names = {};
     data.photos.forEach(function (p) { if (p.name) names[p.token] = p.name; });
     var res = q.update(data.photos.map(function (p) { return p.token; }));
-    if (q.size() === 0) { clearTimeout(timer); timer = null; pending = null; showEmpty(true); return; }
-    if (res.currentRemoved || timer === null) advance();     // only (re)start when needed; unchanged polls do nothing
+    if (q.size() === 0) { clearTimeout(timer); timer = null; pending = null; loading = false; showEmpty(true); return; }
+    if (res.currentRemoved || (timer === null && !loading)) advance();     // only (re)start when needed; unchanged polls do nothing
     else updateCounter(q.current);
   }
 
