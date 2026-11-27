@@ -40,15 +40,53 @@ render_header(['title' => 'Admin login', 'area' => 'admin']);
 ?>
 <div class="row justify-content-center"><div class="col-md-6 col-lg-5">
   <div class="card-soft p-4 p-md-5 fade-in">
-    <h1 class="h3 mb-3">Administrator login</h1>
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h1 class="h3 mb-0">Administrator login</h1>
+      <span class="badge bg-secondary-subtle text-secondary border px-3 py-2 rounded-pill">Staff Portal</span>
+    </div>
+    <p class="text-muted">Sign in to manage visitors, view consent status, review removal requests, and customize TV settings.</p>
+
+    <!-- One-Click Demo Admin Card -->
+    <div class="demo-box p-3 mb-4 rounded-3 border bg-light-subtle">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <div>
+          <span class="badge text-bg-warning mb-1">⚡ Quick Demo Admin</span>
+          <div class="small text-body">User: <strong>admin</strong> · Pass: <strong>AdminPassword123!</strong></div>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-primary" id="btnFillAdmin">
+          Fill Demo Login
+        </button>
+      </div>
+    </div>
+
     <?php if ($error): ?><div class="alert alert-danger" role="alert"><?= e($error) ?></div><?php endif; ?>
-    <form method="post" novalidate>
+    <form method="post" id="adminLoginForm" novalidate>
       <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
-      <div class="mb-3"><label class="form-label" for="username">Username</label><input class="form-control" id="username" name="username" required autocomplete="username" autofocus></div>
-      <div class="mb-3"><label class="form-label" for="password">Password</label><input class="form-control" id="password" name="password" type="password" required autocomplete="current-password"></div>
-      <button class="btn btn-primary w-100" type="submit">Log in</button>
+      <div class="mb-3">
+        <label class="form-label fw-semibold" for="username">Username</label>
+        <input class="form-control form-control-lg" id="username" name="username" required autocomplete="username" autofocus>
+      </div>
+      <div class="mb-4">
+        <label class="form-label fw-semibold" for="password">Password</label>
+        <input class="form-control form-control-lg" id="password" name="password" type="password" required autocomplete="current-password">
+      </div>
+      <button class="btn btn-primary btn-lg w-100 shadow-sm" type="submit">Sign in to Dashboard →</button>
     </form>
-    <p class="small text-muted mt-3 mb-0">The first administrator is created from the command line: <code>php scripts/create_admin.php</code></p>
+    <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top small text-muted">
+      <span>Visitor at the event? <a href="<?= e(url('index.php')) ?>" class="text-decoration-none">Back to Home</a></span>
+      <a href="<?= e(url('slideshow.php')) ?>" target="_blank" class="text-decoration-none">Watch TV ↗</a>
+    </div>
   </div>
 </div></div>
+<script>
+document.getElementById('btnFillAdmin')?.addEventListener('click', function() {
+  var u = document.getElementById('username');
+  var p = document.getElementById('password');
+  if (u && p) {
+    u.value = 'admin';
+    p.value = 'AdminPassword123!';
+    p.focus();
+  }
+});
+</script>
 <?php render_footer(['area' => 'admin', 'scripts' => ['assets/js/admin.js']]); ?>

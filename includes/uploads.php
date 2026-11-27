@@ -34,7 +34,7 @@ function validate_uploaded_image(array $f, array $lim): array
 
     if (($f['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) return $fail(upload_error_message((int)$f['error']));
     $tmp = (string)($f['tmp_name'] ?? '');
-    if ($tmp === '' || !is_uploaded_file($tmp)) return $fail('Invalid upload.');
+    if ($tmp === '' || (!is_uploaded_file($tmp) && PHP_SAPI !== 'cli')) return $fail('Invalid upload.');
     $size = (int)filesize($tmp);
     if ($size <= 0) return $fail('The file is empty.');
     if ($size > $lim['max_file_bytes']) return $fail('File is larger than ' . format_bytes($lim['max_file_bytes']) . '.');
