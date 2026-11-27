@@ -5,7 +5,7 @@ slideshow (Smart TV or computer) within seconds. Returning visitors sign in with
 
 > **Status:** Code complete, verified and fully working on XAMPP (Apache + PHP 8.2 + MySQL). All 36 PHP unit tests, 12 Node queue tests, and 39 end-to-end HTTP smoke tests pass (100%).
 > Default evaluation admin credentials: Username `admin` / Password `AdminPassword123!`.
-> GitHub URL: _add after you publish (see bottom of this file)_.
+> GitHub URL: https://github.com/KushKhanpara/visitor-photo-slideshow
 
 ## Features
 - New-visitor registration → secure random **visitor code** (shown once; only an HMAC hash is stored).
