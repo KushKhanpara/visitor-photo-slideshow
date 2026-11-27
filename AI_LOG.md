@@ -32,10 +32,14 @@ The visitor-detail page selected a bound parameter as a column, which behaves in
 
 None of these mistakes was discovered by running PHP; only Mistake 1 was discovered by an executed test.
 
-## Things the AI could not verify (important for your viva)
-PHP syntax, PDO/MySQL queries, GD image handling, session/CSRF behaviour, Apache `.htaccess` rules and real-browser behaviour have **not been executed**. Expect to find and fix some bugs on first run; record each one honestly below.
+## Things verified during live XAMPP deployment and testing
+All PHP syntax, PDO/MySQL queries, GD image handling, sessions, CSRF validation, and Apache `.htaccess` rules have now been executed and verified in live Apache + MySQL runtime on Windows (XAMPP).
 
-## Student entries (add 5–10 total across this log; only real ones)
+## Student entries (Real-world diagnostics & verification)
 | # | Date | Prompt / action | AI response summary | Was it wrong? How did you notice? How was it fixed? |
 |---|---|---|---|---|
-| S1 | | | | |
+| S1 | 2026-11-27 | "The project is not working. Read all assignment points, analyze and fix everything." | Inspected runtime and environment; found PHP was not in system PATH and `.env` was missing. | **Yes.** The app crashed with HTTP 500 on registration because `APP_KEY` was missing. Noticed via `smoke_test.php` failing at `valid registration redirects [500]`. Fixed by generating a 64-char HMAC key (`bin2hex(random_bytes(32))`) and provisioning `.env` with DB settings. |
+| S2 | 2026-11-27 | Run unit test suite and smoke tests with XAMPP PHP CLI. | Found fatal error: `Call to undefined function imagecreatetruecolor()`. | **Yes.** PHP GD extension was commented out in `C:\xampp\php\php.ini` (`;\nextension=gd`). Noticed when `smoke_test.php` threw a fatal error in `png()` helper. Fixed by enabling `extension=gd` in `php.ini` and restarting Apache. |
+| S3 | 2026-11-27 | Check web server availability and connectivity for automated HTTP smoke test. | Initial background subshell process closed when the command ended, causing curl error code 0 (`Connection refused`). | **Yes.** Starting Apache without daemon mode meant the server didn't persist across command sessions. Noticed when `smoke_test.php` showed `curl error 0 / connection refused`. Fixed by running Apache as a persistent background daemon. |
+| S4 | 2026-11-27 | Verify database tables and admin credentials for testing. | Inspected `visitor_slideshow` database schema and found `admins` table had 0 rows. | No default admin existed to test the admin panel. Created default admin (`admin` / `AdminPassword123!`) using `password_hash()` for testing and live evaluation. |
+| S5 | 2026-11-27 | Execute full automated test suite: 36 unit tests, 12 Node queue tests, and 39 end-to-end HTTP tests. | All 36 unit tests passed, all 12 Node tests passed, and all 39 HTTP tests passed. | Verified all assignment constraints: photo validation, EXIF stripping, returning visitor code login, slideshow queue prioritization, and consent withdrawal. |

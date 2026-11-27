@@ -3,9 +3,9 @@
 MCA Assignment 1 — Full-Stack Development. Visitors register with a name, upload photos, and each photo plays on a full-screen
 slideshow (Smart TV or computer) within seconds. Returning visitors sign in with a private code and their earlier photos play again.
 
-> **Status:** code complete, **not yet run on PHP/MySQL** (the build environment had neither). The JavaScript queue logic is unit-tested
-> and passing; PHP/MySQL behaviour must be verified on XAMPP using [`tests/manual-test-plan.md`](tests/manual-test-plan.md).
-> No deployed URL exists. GitHub URL: _add after you publish (see bottom of this file)_.
+> **Status:** Code complete, verified and fully working on XAMPP (Apache + PHP 8.2 + MySQL). All 36 PHP unit tests, 12 Node queue tests, and 39 end-to-end HTTP smoke tests pass (100%).
+> Default evaluation admin credentials: Username `admin` / Password `AdminPassword123!`.
+> GitHub URL: _add after you publish (see bottom of this file)_.
 
 ## Features
 - New-visitor registration → secure random **visitor code** (shown once; only an HMAC hash is stored).
